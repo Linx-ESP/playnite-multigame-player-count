@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace InfinityPlayerCounts.Providers
+namespace MultiGamePlayerCounts.Providers
 {
     public static class GameMappingParser
     {

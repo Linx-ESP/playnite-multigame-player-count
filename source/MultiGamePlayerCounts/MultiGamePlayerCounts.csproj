@@ -4,8 +4,8 @@
     <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <RootNamespace>InfinityPlayerCounts</RootNamespace>
-    <AssemblyName>InfinityPlayerCounts</AssemblyName>
+    <RootNamespace>MultiGamePlayerCounts</RootNamespace>
+    <AssemblyName>MultiGamePlayerCounts</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

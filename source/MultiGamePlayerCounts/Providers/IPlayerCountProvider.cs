@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Playnite.SDK.Models;
 
-namespace InfinityPlayerCounts.Providers
+namespace MultiGamePlayerCounts.Providers
 {
     public interface IPlayerCountProvider : IDisposable
     {

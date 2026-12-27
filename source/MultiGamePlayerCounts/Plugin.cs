@@ -1,18 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Controls;
-using InfinityPlayerCounts.Providers;
-using InfinityPlayerCounts.Settings;
-using InfinityPlayerCounts.Views;
+using MultiGamePlayerCounts.Providers;
+using MultiGamePlayerCounts.Settings;
+using MultiGamePlayerCounts.Views;
 using Playnite.SDK;
 using Playnite.SDK.Plugins;
 
-namespace InfinityPlayerCounts
+namespace MultiGamePlayerCounts
 {
     public sealed class Plugin : GenericPlugin
     {
         private const string ElementName = "PlayerCountView";
-        private const string SourceName = "InfinityPlayerCounts";
+        private const string SourceName = "MultiGamePlayerCounts";
         private static readonly Guid PluginId = new Guid("2d38a5e1-9d14-4e77-9bf5-5fbb7e15d640");
         private readonly PluginSettings settings;
         private readonly IPlayerCountProvider playerCountProvider;

@@ -1,6 +1,6 @@
-# Infinity Player Counts
+# Multi-Game Player Counts
 
-A Playnite Desktop plugin that shows the current number of players in InfinityMP's listed servers and rooms for the selected game. It does not query Steam or iRacing.
+A Playnite Desktop plugin for showing current player counts from game services. Its current provider reports the number of players in InfinityMP's listed servers and rooms.
 
 ## How it works
 
@@ -11,19 +11,19 @@ A Playnite Desktop plugin that shows the current number of players in InfinityMP
 - Caches the game directory for five minutes and each game's listings for 30 seconds. Use **Refresh** to bypass the cache.
 - Makes read-only requests; no login or credentials are required.
 
-The compact count control is intended for the active theme's game banner. The plugin's source name is `InfinityPlayerCounts`, and its element name is `PlayerCountView`. A theme can include it with:
+The compact count control is intended for the active theme's game banner. The plugin's source name is `MultiGamePlayerCounts`, and its element name is `PlayerCountView`. A theme can include it with:
 
 ```xml
-<ContentControl x:Name="InfinityPlayerCounts_PlayerCountView" />
+<ContentControl x:Name="MultiGamePlayerCounts_PlayerCountView" />
 ```
 
 RecompNite library games and games with an `https://infinitymp.dev/apps/{game ID}` link are checked automatically. For example, a link to `https://infinitymp.dev/apps/mkwmp` uses the InfinityMP game ID `mkwmp`. To include a game from another library without an InfinityMP link, open plugin settings and add one mapping per line in the form `Playnite game name = InfinityMP game ID`, for example `Mario Kart World = mkwmp`. The game ID comes from InfinityMP's public game directory.
 
 ## Build and install for development
 
-Build `InfinityPlayerCounts.sln` on Windows with the .NET SDK. Playnite SDK and .NET Framework reference assemblies are restored from NuGet.
+Build `MultiGamePlayerCounts.sln` on Windows with the .NET SDK. Playnite SDK and .NET Framework reference assemblies are restored from NuGet.
 
-In Playnite, enable **Settings → For developers → Enable advanced mode**, then add `source\InfinityPlayerCounts\bin\Release\net462` under **External extensions**. Restart Playnite after building.
+In Playnite, enable **Settings → For developers → Enable advanced mode**, then add `source\MultiGamePlayerCounts\bin\Release\net462` under **External extensions**. Restart Playnite after building.
 
 ## Adding another provider
 

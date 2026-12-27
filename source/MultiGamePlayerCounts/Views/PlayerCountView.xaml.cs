@@ -2,12 +2,12 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using InfinityPlayerCounts.Providers;
+using MultiGamePlayerCounts.Providers;
 using Playnite.SDK;
 using Playnite.SDK.Controls;
 using Playnite.SDK.Models;
 
-namespace InfinityPlayerCounts.Views
+namespace MultiGamePlayerCounts.Views
 {
     public partial class PlayerCountView : PluginUserControl
     {

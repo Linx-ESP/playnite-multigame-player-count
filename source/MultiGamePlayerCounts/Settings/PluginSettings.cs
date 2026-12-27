@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using InfinityPlayerCounts.Providers;
+using MultiGamePlayerCounts.Providers;
 using Playnite.SDK;
 
-namespace InfinityPlayerCounts.Settings
+namespace MultiGamePlayerCounts.Settings
 {
     public sealed class PluginSettings : ISettings
     {

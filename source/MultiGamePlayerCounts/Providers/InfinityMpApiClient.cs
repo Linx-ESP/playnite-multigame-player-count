@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace InfinityPlayerCounts.Providers
+namespace MultiGamePlayerCounts.Providers
 {
     internal sealed class InfinityMpApiClient : IDisposable
     {
@@ -29,7 +29,7 @@ namespace InfinityPlayerCounts.Providers
                 BaseAddress = BaseUri,
                 Timeout = TimeSpan.FromSeconds(15)
             };
-            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("InfinityPlayerCounts/0.1.0");
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("MultiGamePlayerCounts/0.1.0");
         }
 
         public async Task<IReadOnlyList<InfinityGame>> GetGamesAsync(

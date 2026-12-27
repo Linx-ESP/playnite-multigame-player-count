@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 
-namespace InfinityPlayerCounts.Settings
+namespace MultiGamePlayerCounts.Settings
 {
     public partial class PluginSettingsView : UserControl
     {
