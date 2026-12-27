@@ -4,22 +4,28 @@
     <TabControl Margin="10">
         <TabItem Header="InfinityMP">
             <StackPanel Margin="10">
-                <Border Background="#E5F1E7"
-                        BorderBrush="#A7C9AC"
-                        BorderThickness="1"
-                        Padding="8"
-                        Margin="0,0,0,12"
-                        IsHitTestVisible="False">
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,0,12"
+                            IsHitTestVisible="False">
+                    <Ellipse Width="10"
+                             Height="10"
+                             Fill="#5C9E63"
+                             VerticalAlignment="Center"
+                             Margin="0,0,8,0" />
                     <TextBlock Text="No login or API key required"
                                FontWeight="SemiBold"
                                Cursor="Arrow" />
-                </Border>
+                </StackPanel>
                 <TextBlock Text="Optional game mappings"
                            FontWeight="SemiBold"
+                           FontSize="18"
                            IsHitTestVisible="False"
                            Cursor="Arrow" />
+                <CheckBox Content="Automatically match RecompNite games by name"
+                          IsChecked="{Binding EnableRecompNiteAutoMapping}"
+                          Margin="0,6,0,4" />
                 <TextBlock Margin="0,4,0,8"
-                           Text="RecompNite games are checked automatically. To include a game from another library, map its Playnite name to an InfinityMP game ID, one per line."
+                           Text="To include a game from another library, map its Playnite name to an InfinityMP game ID, one per line."
                            TextWrapping="Wrap"
                            IsHitTestVisible="False"
                            Cursor="Arrow" />

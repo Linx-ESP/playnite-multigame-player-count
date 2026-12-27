@@ -14,15 +14,24 @@ namespace MultiGamePlayerCounts.Providers
         private static readonly Guid RecompNitePluginId = new Guid("6fd4556b-d593-4b98-b932-c8c149fcb888");
         private readonly InfinityMpApiClient apiClient;
         private readonly Func<string> getGameMappings;
+        private readonly Func<bool> getRecompNiteAutoMappingEnabled;
 
-        public InfinityMpPlayerCountProvider(Func<string> getGameMappings) : this(new InfinityMpApiClient(), getGameMappings)
+        public InfinityMpPlayerCountProvider(
+            Func<string> getGameMappings,
+            Func<bool> getRecompNiteAutoMappingEnabled)
+            : this(new InfinityMpApiClient(), getGameMappings, getRecompNiteAutoMappingEnabled)
         {
         }
 
-        internal InfinityMpPlayerCountProvider(InfinityMpApiClient apiClient, Func<string> getGameMappings)
+        internal InfinityMpPlayerCountProvider(
+            InfinityMpApiClient apiClient,
+            Func<string> getGameMappings,
+            Func<bool> getRecompNiteAutoMappingEnabled)
         {
             this.apiClient = apiClient ?? throw new ArgumentNullException(nameof(apiClient));
             this.getGameMappings = getGameMappings ?? throw new ArgumentNullException(nameof(getGameMappings));
+            this.getRecompNiteAutoMappingEnabled = getRecompNiteAutoMappingEnabled
+                ?? throw new ArgumentNullException(nameof(getRecompNiteAutoMappingEnabled));
         }
 
         public bool IsGameEligible(Game game)
@@ -33,7 +42,7 @@ namespace MultiGamePlayerCounts.Providers
             }
 
             return FindLinkedGameId(game) != null
-                || game.PluginId == RecompNitePluginId
+                || (game.PluginId == RecompNitePluginId && getRecompNiteAutoMappingEnabled())
                 || GameMappingParser.FindGameId(getGameMappings(), game.Name) != null;
         }
 
@@ -51,7 +60,8 @@ namespace MultiGamePlayerCounts.Providers
             var mappedId = linkedGameId == null
                 ? GameMappingParser.FindGameId(getGameMappings(), game.Name)
                 : null;
-            var isRecompNiteGame = game.PluginId == RecompNitePluginId;
+            var isRecompNiteGame = game.PluginId == RecompNitePluginId
+                && getRecompNiteAutoMappingEnabled();
             if (!isRecompNiteGame && linkedGameId == null && mappedId == null)
             {
                 return new PlayerCountResult(
