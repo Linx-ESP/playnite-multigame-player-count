@@ -16,5 +16,6 @@
 
   <ItemGroup>
     <None Update="extension.yaml" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Providers\RecompNiteGameMappings.txt" />
   </ItemGroup>
 </Project>

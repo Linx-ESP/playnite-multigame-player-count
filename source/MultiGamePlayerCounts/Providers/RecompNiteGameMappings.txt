@@ -1,0 +1,5 @@
+# Add one mapping per line using this format:
+# RecompNite Playnite game name = InfinityMP game ID
+#
+# Matching is case-insensitive. The InfinityMP game ID must match the ID in
+# InfinityMP's public game directory. Rebuild the plugin after editing this file.

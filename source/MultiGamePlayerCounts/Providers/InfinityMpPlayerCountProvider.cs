@@ -41,8 +41,10 @@ namespace MultiGamePlayerCounts.Providers
                 throw new ArgumentNullException(nameof(game));
             }
 
+            var isRecompNiteGame = game.PluginId == RecompNitePluginId;
             return FindLinkedGameId(game) != null
-                || (game.PluginId == RecompNitePluginId && getRecompNiteAutoMappingEnabled())
+                || (isRecompNiteGame && RecompNiteGameMappings.FindGameId(game.Name) != null)
+                || (isRecompNiteGame && getRecompNiteAutoMappingEnabled())
                 || GameMappingParser.FindGameId(getGameMappings(), game.Name) != null;
         }
 
@@ -60,9 +62,16 @@ namespace MultiGamePlayerCounts.Providers
             var mappedId = linkedGameId == null
                 ? GameMappingParser.FindGameId(getGameMappings(), game.Name)
                 : null;
-            var isRecompNiteGame = game.PluginId == RecompNitePluginId
+            var isRecompNiteGame = game.PluginId == RecompNitePluginId;
+            var recompNiteMappedId = isRecompNiteGame
+                ? RecompNiteGameMappings.FindGameId(game.Name)
+                : null;
+            var isRecompNiteAutoMappingEnabled = isRecompNiteGame
                 && getRecompNiteAutoMappingEnabled();
-            if (!isRecompNiteGame && linkedGameId == null && mappedId == null)
+            if (!isRecompNiteAutoMappingEnabled
+                && recompNiteMappedId == null
+                && linkedGameId == null
+                && mappedId == null)
             {
                 return new PlayerCountResult(
                     SourceName,
@@ -74,18 +83,21 @@ namespace MultiGamePlayerCounts.Providers
                     "This game is not eligible for InfinityMP counts.");
             }
 
+            var configuredGameId = linkedGameId ?? mappedId ?? recompNiteMappedId;
             var directory = await apiClient.GetGamesAsync(forceRefresh, cancellationToken).ConfigureAwait(false);
-            var matches = linkedGameId == null
-                ? FindMatches(directory, mappedId ?? game.Name)
-                : directory.Where(candidate => IsMatch(linkedGameId, candidate.Id)).ToList();
+            var matches = configuredGameId == null
+                ? FindMatches(directory, game.Name)
+                : directory.Where(candidate => IsMatch(configuredGameId, candidate.Id)).ToList();
 
             if (matches.Count == 0)
             {
                 var message = linkedGameId != null
                     ? $"The InfinityMP game ID '{linkedGameId}' from the game link was not found."
-                    : mappedId == null
-                        ? "No matching InfinityMP game was found."
-                        : $"The configured InfinityMP game ID '{mappedId}' was not found.";
+                    : mappedId != null
+                        ? $"The configured InfinityMP game ID '{mappedId}' was not found."
+                        : recompNiteMappedId != null
+                            ? $"The hardcoded InfinityMP game ID '{recompNiteMappedId}' was not found."
+                            : "No matching InfinityMP game was found.";
                 return new PlayerCountResult(
                     SourceName,
                     MetricName,

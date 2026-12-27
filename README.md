@@ -6,7 +6,7 @@ A Playnite Desktop plugin for showing current player counts from game services. 
 
 - Reads the public Beholder game directory and server listings from `https://beholder.anarqz.dev/v2`.
 - Checks RecompNite library games and games with an `https://infinitymp.dev/apps/{game ID}` link automatically. Games from other libraries can also be included with a mapping in plugin settings.
-- Uses InfinityMP app links as exact game IDs. For other eligible games, matches the Playnite name exactly (case-insensitively) against an InfinityMP title, ID, or alias, unless an explicit mapping overrides it.
+- Uses InfinityMP app links as exact game IDs. RecompNite games can be mapped by Playnite name to an InfinityMP game ID in `source\MultiGamePlayerCounts\Providers\RecompNiteGameMappings.txt`; these hardcoded mappings take precedence over RecompNite name matching. Other eligible games are matched by Playnite name exactly (case-insensitively) against an InfinityMP title, ID, or alias, unless an explicit mapping overrides it.
 - Adds the `players` values from that game's active server and room listings. This is a listing population, not a count of every player online across all platforms.
 - Caches the game directory for five minutes and each game's listings for 30 seconds. Use **Refresh** to bypass the cache.
 - Makes read-only requests; no login or credentials are required.
@@ -18,6 +18,8 @@ The compact count control is intended for the active theme's game banner. The pl
 ```
 
 RecompNite library games and games with an `https://infinitymp.dev/apps/{game ID}` link are checked automatically. For example, a link to `https://infinitymp.dev/apps/mkwmp` uses the InfinityMP game ID `mkwmp`. To include a game from another library without an InfinityMP link, open plugin settings and add one mapping per line in the form `Playnite game name = InfinityMP game ID`, for example `Mario Kart World = mkwmp`. The game ID comes from InfinityMP's public game directory.
+
+To map RecompNite game names directly in source, edit `source\MultiGamePlayerCounts\Providers\RecompNiteGameMappings.txt`. Add one `RecompNite Playnite game name = InfinityMP game ID` entry per line and rebuild the plugin. These exact mappings work even when automatic RecompNite name matching is disabled.
 
 ## Build and install for development
 
