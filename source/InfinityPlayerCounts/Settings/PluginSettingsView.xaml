@@ -7,6 +7,9 @@
         <TextBlock Margin="0,4,0,8"
                    Text="RecompNite games are checked automatically. To include a game from another library, map its Playnite name to an InfinityMP game ID, one per line."
                    TextWrapping="Wrap" />
+        <TextBlock Margin="0,4,0,8"
+                   Text="Games with an InfinityMP app link are also checked automatically (for example, https://infinitymp.dev/apps/mkwmp)."
+                   TextWrapping="Wrap" />
         <TextBox Text="{Binding GameMappings, UpdateSourceTrigger=PropertyChanged}"
                  MinHeight="120"
                  AcceptsReturn="True"

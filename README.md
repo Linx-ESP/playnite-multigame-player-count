@@ -5,8 +5,8 @@ A Playnite Desktop plugin that shows the current number of players in InfinityMP
 ## How it works
 
 - Reads the public Beholder game directory and server listings from `https://beholder.anarqz.dev/v2`.
-- Checks RecompNite library games automatically. Games from other libraries are only checked when explicitly mapped in plugin settings.
-- Matches a Playnite game's name exactly (case-insensitively) against an InfinityMP game title, ID, or alias, unless an explicit mapping overrides it.
+- Checks RecompNite library games and games with an `https://infinitymp.dev/apps/{game ID}` link automatically. Games from other libraries can also be included with a mapping in plugin settings.
+- Uses InfinityMP app links as exact game IDs. For other eligible games, matches the Playnite name exactly (case-insensitively) against an InfinityMP title, ID, or alias, unless an explicit mapping overrides it.
 - Adds the `players` values from that game's active server and room listings. This is a listing population, not a count of every player online across all platforms.
 - Caches the game directory for five minutes and each game's listings for 30 seconds. Use **Refresh** to bypass the cache.
 - Makes read-only requests; no login or credentials are required.
@@ -17,7 +17,7 @@ The compact count control is intended for the active theme's game banner. The pl
 <ContentControl x:Name="InfinityPlayerCounts_PlayerCountView" />
 ```
 
-RecompNite library games are checked automatically. To include a game from another library, open plugin settings and add one mapping per line in the form `Playnite game name = InfinityMP game ID`, for example `Mario Kart World = mkwmp`. The game ID comes from InfinityMP's public game directory.
+RecompNite library games and games with an `https://infinitymp.dev/apps/{game ID}` link are checked automatically. For example, a link to `https://infinitymp.dev/apps/mkwmp` uses the InfinityMP game ID `mkwmp`. To include a game from another library without an InfinityMP link, open plugin settings and add one mapping per line in the form `Playnite game name = InfinityMP game ID`, for example `Mario Kart World = mkwmp`. The game ID comes from InfinityMP's public game directory.
 
 ## Build and install for development
 

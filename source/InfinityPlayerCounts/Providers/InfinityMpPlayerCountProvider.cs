@@ -32,7 +32,8 @@ namespace InfinityPlayerCounts.Providers
                 throw new ArgumentNullException(nameof(game));
             }
 
-            return game.PluginId == RecompNitePluginId
+            return FindLinkedGameId(game) != null
+                || game.PluginId == RecompNitePluginId
                 || GameMappingParser.FindGameId(getGameMappings(), game.Name) != null;
         }
 
@@ -46,9 +47,12 @@ namespace InfinityPlayerCounts.Providers
                 throw new ArgumentNullException(nameof(game));
             }
 
-            var mappedId = GameMappingParser.FindGameId(getGameMappings(), game.Name);
+            var linkedGameId = FindLinkedGameId(game);
+            var mappedId = linkedGameId == null
+                ? GameMappingParser.FindGameId(getGameMappings(), game.Name)
+                : null;
             var isRecompNiteGame = game.PluginId == RecompNitePluginId;
-            if (!isRecompNiteGame && mappedId == null)
+            if (!isRecompNiteGame && linkedGameId == null && mappedId == null)
             {
                 return new PlayerCountResult(
                     SourceName,
@@ -61,10 +65,17 @@ namespace InfinityPlayerCounts.Providers
             }
 
             var directory = await apiClient.GetGamesAsync(forceRefresh, cancellationToken).ConfigureAwait(false);
-            var matches = FindMatches(directory, mappedId ?? game.Name);
+            var matches = linkedGameId == null
+                ? FindMatches(directory, mappedId ?? game.Name)
+                : directory.Where(candidate => IsMatch(linkedGameId, candidate.Id)).ToList();
 
             if (matches.Count == 0)
             {
+                var message = linkedGameId != null
+                    ? $"The InfinityMP game ID '{linkedGameId}' from the game link was not found."
+                    : mappedId == null
+                        ? "No matching InfinityMP game was found."
+                        : $"The configured InfinityMP game ID '{mappedId}' was not found.";
                 return new PlayerCountResult(
                     SourceName,
                     MetricName,
@@ -72,9 +83,7 @@ namespace InfinityPlayerCounts.Providers
                     null,
                     null,
                     DateTimeOffset.UtcNow,
-                    mappedId == null
-                        ? "No matching InfinityMP game was found."
-                        : $"The configured InfinityMP game ID '{mappedId}' was not found.");
+                    message);
             }
 
             if (matches.Count > 1)
@@ -106,6 +115,42 @@ namespace InfinityPlayerCounts.Providers
         public void Dispose()
         {
             apiClient.Dispose();
+        }
+
+        private static string FindLinkedGameId(Game game)
+        {
+            if (game.Links == null)
+            {
+                return null;
+            }
+
+            foreach (var link in game.Links)
+            {
+                if (link == null
+                    || !Uri.TryCreate(link.Url, UriKind.Absolute, out var uri)
+                    || !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
+                    || !string.Equals(uri.Host, "infinitymp.dev", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var pathSegments = uri.AbsolutePath.Split(
+                    new[] { '/' },
+                    StringSplitOptions.RemoveEmptyEntries);
+                if (pathSegments.Length != 2
+                    || !string.Equals(pathSegments[0], "apps", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var gameId = Uri.UnescapeDataString(pathSegments[1]);
+                if (!string.IsNullOrWhiteSpace(gameId) && !gameId.Contains("/"))
+                {
+                    return gameId;
+                }
+            }
+
+            return null;
         }
 
         private static bool MatchesGame(string gameName, InfinityGame candidate)
