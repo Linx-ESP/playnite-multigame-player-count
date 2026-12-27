@@ -1,0 +1,12 @@
+<sdk:PluginUserControl x:Class="InfinityPlayerCounts.Views.PlayerCountView"
+                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                       xmlns:sdk="clr-namespace:Playnite.SDK.Controls;assembly=Playnite.SDK"
+                       Visibility="Collapsed">
+    <Button x:Name="PlayerCountButton"
+            Content="—"
+            Tag="InfinityMP"
+            IsEnabled="False"
+            ToolTip="Click to refresh the InfinityMP player count."
+            Click="PlayerCountButton_Click" />
+</sdk:PluginUserControl>

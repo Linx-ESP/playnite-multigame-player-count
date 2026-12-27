@@ -1,0 +1,21 @@
+<UserControl x:Class="InfinityPlayerCounts.Settings.PluginSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="10">
+        <TextBlock Text="Optional game mappings"
+                   FontWeight="SemiBold" />
+        <TextBlock Margin="0,4,0,8"
+                   Text="RecompNite games are checked automatically. To include a game from another library, map its Playnite name to an InfinityMP game ID, one per line."
+                   TextWrapping="Wrap" />
+        <TextBox Text="{Binding GameMappings, UpdateSourceTrigger=PropertyChanged}"
+                 MinHeight="120"
+                 AcceptsReturn="True"
+                 AcceptsTab="True"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 TextWrapping="NoWrap" />
+        <TextBlock Margin="0,8,0,0"
+                   Text="Example: Mario Kart World = mkwmp"
+                   Opacity="0.75" />
+    </StackPanel>
+</UserControl>

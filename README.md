@@ -1,0 +1,30 @@
+# Infinity Player Counts
+
+A Playnite Desktop plugin that shows the current number of players in InfinityMP's listed servers and rooms for the selected game. It does not query Steam or iRacing.
+
+## How it works
+
+- Reads the public Beholder game directory and server listings from `https://beholder.anarqz.dev/v2`.
+- Checks RecompNite library games automatically. Games from other libraries are only checked when explicitly mapped in plugin settings.
+- Matches a Playnite game's name exactly (case-insensitively) against an InfinityMP game title, ID, or alias, unless an explicit mapping overrides it.
+- Adds the `players` values from that game's active server and room listings. This is a listing population, not a count of every player online across all platforms.
+- Caches the game directory for five minutes and each game's listings for 30 seconds. Use **Refresh** to bypass the cache.
+- Makes read-only requests; no login or credentials are required.
+
+The compact count control is intended for the active theme's game banner. The plugin's source name is `InfinityPlayerCounts`, and its element name is `PlayerCountView`. A theme can include it with:
+
+```xml
+<ContentControl x:Name="InfinityPlayerCounts_PlayerCountView" />
+```
+
+RecompNite library games are checked automatically. To include a game from another library, open plugin settings and add one mapping per line in the form `Playnite game name = InfinityMP game ID`, for example `Mario Kart World = mkwmp`. The game ID comes from InfinityMP's public game directory.
+
+## Build and install for development
+
+Build `InfinityPlayerCounts.sln` on Windows with the .NET SDK. Playnite SDK and .NET Framework reference assemblies are restored from NuGet.
+
+In Playnite, enable **Settings → For developers → Enable advanced mode**, then add `source\InfinityPlayerCounts\bin\Release\net462` under **External extensions**. Restart Playnite after building.
+
+## Adding another provider
+
+Providers implement `IPlayerCountProvider` and return a `PlayerCountResult`. Keep each result's source and metric semantics explicit; values with different meanings should not be combined into one total.

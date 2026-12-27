@@ -1,0 +1,9 @@
+Id: InfinityPlayerCounts_Playnite_Plugin
+Name: Infinity Player Counts
+Author: Infinity Player Counts contributors
+Version: 0.1.0
+Module: InfinityPlayerCounts.dll
+Type: GenericPlugin
+Links:
+    - Name: InfinityMP
+      Url: https://infinitymp.dev/
