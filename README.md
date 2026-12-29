@@ -50,3 +50,7 @@ In Playnite, enable **Settings → For developers → Enable advanced mode**, th
 ### Adding another provider
 
 Providers implement `IPlayerCountProvider` and return a `PlayerCountResult`. Keep each result's source and metric semantics explicit; values with different meanings should not be combined into one total.
+  
+# Extra
+
+Icon is Diversity 1 from Google Material Icons. [License](https://www.apache.org/licenses/LICENSE-2.0)
