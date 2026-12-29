@@ -1,13 +1,21 @@
 # Add one mapping per line using this format:
-# RecompNite Playnite game name = InfinityMP game ID
+# https://github.com/owner/repository = InfinityMP game ID
 #
-# Matching is case-insensitive. The InfinityMP game ID must match the ID in
-# InfinityMP's public game directory. Rebuild the plugin after editing this file.
+# Only HTTPS URLs on github.com are accepted. Matching ignores case,
+# trailing slashes, query strings, and fragments. The URL must be one of the
+# links imported onto the RecompNite game in Playnite.
+# The InfinityMP game ID must match the ID in InfinityMP's public game directory.
+# Rebuild the plugin after editing this file.
 
-# Mario Kart 8 Deluxe
-Mario Kart 8 Deluxe = deluxekartmp
-Mario Kart 8 DX = deluxekartmp
-MK8-online = deluxekartmp
-# Mario Kart World
-Mario Kart World = mkwmp
-MKW Recomp = mkwmp
+https://github.com/anarqz/SpyAgentMP = spyagentmp
+https://github.com/anarqz/BountyHunterMP = metroidcoop
+https://github.com/Vnnc1/MK8-online = deluxekartmp
+https://github.com/adriadam10/mkw-recomp = mkwmp
+https://github.com/anarqz/MTFRecompMP = mtfrecompmp
+https://github.com/anarqz/SpaceAnimalsMP = starfoxmp
+https://github.com/anarqz/InkypaintMP = inkypaintmp
+https://github.com/anarqz/RaidersMP = raidersmp
+https://github.com/anarqz/overbright = overbright
+https://github.com/anarqz/Diablo3MP = diablo3mp
+https://github.com/anarqz/OpenSmash-Ultimate = opensmashmp
+https://github.com/anarqz/FriendsOfDuty = friendsofduty

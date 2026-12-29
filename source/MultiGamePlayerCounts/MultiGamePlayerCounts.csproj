@@ -6,6 +6,9 @@
     <Nullable>disable</Nullable>
     <RootNamespace>MultiGamePlayerCounts</RootNamespace>
     <AssemblyName>MultiGamePlayerCounts</AssemblyName>
+    <PlayniteToolboxPath Condition="'$(PlayniteToolboxPath)' == ''">$(LOCALAPPDATA)\Playnite\Toolbox.exe</PlayniteToolboxPath>
+    <PlaynitePackageStagingDirectory>$(MSBuildProjectDirectory)\obj\$(Configuration)\$(TargetFramework)\PlaynitePackage</PlaynitePackageStagingDirectory>
+    <PlaynitePackageOutputDirectory>$(MSBuildProjectDirectory)\bin\Packages\$(Configuration)</PlaynitePackageOutputDirectory>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,4 +21,14 @@
     <None Update="extension.yaml" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="Providers\RecompNiteGameMappings.txt" />
   </ItemGroup>
+
+  <Target Name="PackPlayniteExtension" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(PlayniteToolboxPath)')"
+           Text="Playnite Toolbox was not found at '$(PlayniteToolboxPath)'. Set the PlayniteToolboxPath property to its location." />
+    <RemoveDir Directories="$(PlaynitePackageStagingDirectory)" />
+    <MakeDir Directories="$(PlaynitePackageStagingDirectory);$(PlaynitePackageOutputDirectory)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\extension.yaml;$(MSBuildProjectDirectory)\icon.png"
+          DestinationFolder="$(PlaynitePackageStagingDirectory)" />
+    <Exec Command="&quot;$(PlayniteToolboxPath)&quot; pack &quot;$(PlaynitePackageStagingDirectory)&quot; &quot;$(PlaynitePackageOutputDirectory)&quot;" />
+  </Target>
 </Project>

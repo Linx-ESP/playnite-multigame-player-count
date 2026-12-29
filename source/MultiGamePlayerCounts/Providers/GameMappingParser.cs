@@ -9,10 +9,12 @@ namespace MultiGamePlayerCounts.Providers
         public static bool TryParse(
             string text,
             out Dictionary<string, string> mappings,
-            out List<string> errors)
+            out List<string> errors,
+            string keyDescription = "Playnite game name")
         {
             mappings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             errors = new List<string>();
+            keyDescription = string.IsNullOrWhiteSpace(keyDescription) ? "mapping key" : keyDescription;
 
             var lines = (text ?? string.Empty).Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
             for (var index = 0; index < lines.Length; index++)
@@ -26,25 +28,25 @@ namespace MultiGamePlayerCounts.Providers
                 var separatorIndex = line.IndexOf('=');
                 if (separatorIndex <= 0 || separatorIndex != line.LastIndexOf('='))
                 {
-                    errors.Add($"Line {index + 1}: use 'Playnite game name = InfinityMP game ID'.");
+                    errors.Add($"Line {index + 1}: use '{keyDescription} = InfinityMP game ID'.");
                     continue;
                 }
 
-                var gameName = line.Substring(0, separatorIndex).Trim();
+                var mappingKey = line.Substring(0, separatorIndex).Trim();
                 var gameId = line.Substring(separatorIndex + 1).Trim();
-                if (gameName.Length == 0 || gameId.Length == 0)
+                if (mappingKey.Length == 0 || gameId.Length == 0)
                 {
-                    errors.Add($"Line {index + 1}: both the Playnite game name and InfinityMP game ID are required.");
+                    errors.Add($"Line {index + 1}: both the {keyDescription} and InfinityMP game ID are required.");
                     continue;
                 }
 
-                if (mappings.ContainsKey(gameName))
+                if (mappings.ContainsKey(mappingKey))
                 {
-                    errors.Add($"Line {index + 1}: the Playnite game name '{gameName}' is mapped more than once.");
+                    errors.Add($"Line {index + 1}: the {keyDescription} '{mappingKey}' is mapped more than once.");
                     continue;
                 }
 
-                mappings.Add(gameName, gameId);
+                mappings.Add(mappingKey, gameId);
             }
 
             return errors.Count == 0;

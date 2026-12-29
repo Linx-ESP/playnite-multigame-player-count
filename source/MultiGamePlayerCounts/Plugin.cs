@@ -26,9 +26,7 @@ namespace MultiGamePlayerCounts
 
             settings = LoadPluginSettings<PluginSettings>() ?? new PluginSettings();
             settings.Plugin = this;
-            playerCountProvider = new InfinityMpPlayerCountProvider(
-                () => settings.GameMappings,
-                () => settings.EnableRecompNiteAutoMapping);
+            playerCountProvider = new InfinityMpPlayerCountProvider(() => settings.GameMappings);
             AddCustomElementSupport(new AddCustomElementSupportArgs
             {
                 SourceName = SourceName,
