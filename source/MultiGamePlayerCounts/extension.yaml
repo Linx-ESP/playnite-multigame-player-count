@@ -1,9 +1,12 @@
-Id: InfinityPlayerCounts_Playnite_Plugin
-Name: Multi-Game Player Counts
-Author: Multi-Game Player Counts contributors
-Version: 0.1.0
+Id: MultigamePlayerCounts_Playnite_Plugin
+Name: Multigame player counts
+Author: LinxESP
+Version: 1.0.0
 Module: MultiGamePlayerCounts.dll
 Type: GenericPlugin
+Icon: icon.png
 Links:
+    - Name: GitHub
+      Url: https://github.com/Linx-ESP/playnite-multigame-player-count
     - Name: InfinityMP
       Url: https://infinitymp.dev/
