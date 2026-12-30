@@ -1,0 +1,57 @@
+name: Build and package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install Playnite Toolbox
+        shell: pwsh
+        run: |
+          $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/JosefNemec/Playnite/releases/latest'
+          $installerAsset = $release.assets | Where-Object { $_.name -match '^Playnite\d+\.exe$' } | Select-Object -First 1
+          if (-not $installerAsset) {
+            throw "No Playnite installer was found in release $($release.tag_name)."
+          }
+
+          $installerPath = Join-Path $env:RUNNER_TEMP $installerAsset.name
+          Invoke-WebRequest -Uri $installerAsset.browser_download_url -OutFile $installerPath
+
+          $installDirectory = Join-Path $env:RUNNER_TEMP 'Playnite'
+          $process = Start-Process -FilePath $installerPath `
+            -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$installDirectory") `
+            -Wait -PassThru
+          if ($process.ExitCode -ne 0) {
+            throw "Playnite installer exited with code $($process.ExitCode)."
+          }
+
+          $toolboxPath = Join-Path $installDirectory 'Toolbox.exe'
+          if (-not (Test-Path $toolboxPath)) {
+            throw "Playnite Toolbox was not found at $toolboxPath."
+          }
+          "PLAYNITE_TOOLBOX_PATH=$toolboxPath" >> $env:GITHUB_ENV
+
+      - name: Restore
+        run: dotnet restore MultiGamePlayerCounts.sln
+
+      - name: Build and package
+        run: dotnet build MultiGamePlayerCounts.sln --configuration Release --no-restore "-p:PlayniteToolboxPath=$env:PLAYNITE_TOOLBOX_PATH"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultiGamePlayerCounts-${{ github.sha }}
+          path: source/MultiGamePlayerCounts/bin/Packages/Release/*.pext
+          if-no-files-found: error
