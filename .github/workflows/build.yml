@@ -8,40 +8,20 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2025-vs2026
 
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 9.0.x
 
-      - name: Install Playnite Toolbox
-        shell: pwsh
+      - name: Setup Playnite
         run: |
-          $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/JosefNemec/Playnite/releases/latest'
-          $installerAsset = $release.assets | Where-Object { $_.name -match '^Playnite\d+\.exe$' } | Select-Object -First 1
-          if (-not $installerAsset) {
-            throw "No Playnite installer was found in release $($release.tag_name)."
-          }
-
-          $installerPath = Join-Path $env:RUNNER_TEMP $installerAsset.name
-          Invoke-WebRequest -Uri $installerAsset.browser_download_url -OutFile $installerPath
-
-          $installDirectory = Join-Path $env:RUNNER_TEMP 'Playnite'
-          $process = Start-Process -FilePath $installerPath `
-            -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$installDirectory") `
-            -Wait -PassThru
-          if ($process.ExitCode -ne 0) {
-            throw "Playnite installer exited with code $($process.ExitCode)."
-          }
-
-          $toolboxPath = Join-Path $installDirectory 'Toolbox.exe'
-          if (-not (Test-Path $toolboxPath)) {
-            throw "Playnite Toolbox was not found at $toolboxPath."
-          }
-          "PLAYNITE_TOOLBOX_PATH=$toolboxPath" >> $env:GITHUB_ENV
+          Invoke-WebRequest -Uri "https://github.com/JosefNemec/Playnite/releases/download/10.35/Playnite1035.zip" -OutFile "Playnite.zip"
+          Expand-Archive "Playnite.zip" -DestinationPath "Playnite"
 
       - name: Restore
         run: dotnet restore MultiGamePlayerCounts.sln
