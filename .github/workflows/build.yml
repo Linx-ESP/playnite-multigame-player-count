@@ -18,20 +18,24 @@ jobs:
         with:
           dotnet-version: 9.0.x
 
+      - name: Restore
+        run: dotnet restore MultiGamePlayerCounts.sln
+
+      - name: Build
+        run: dotnet build MultiGamePlayerCounts.sln --configuration Release --no-restore
+
       - name: Setup Playnite
         run: |
           Invoke-WebRequest -Uri "https://github.com/JosefNemec/Playnite/releases/download/10.35/Playnite1035.zip" -OutFile "Playnite.zip"
           Expand-Archive "Playnite.zip" -DestinationPath "Playnite"
 
-      - name: Restore
-        run: dotnet restore MultiGamePlayerCounts.sln
-
-      - name: Build and package
-        run: dotnet build MultiGamePlayerCounts.sln --configuration Release --no-restore "-p:PlayniteToolboxPath=Playnite\Toolbox.exe"
-
+      - name: Pack with Playnite
+        run: |
+          mkdir .\PackingOutput
+          & "Playnite\Toolbox.exe" pack .\bin\Release\net462 .\PackingOutput
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
           name: MultiGamePlayerCounts-${{ github.sha }}
-          path: source/MultiGamePlayerCounts/bin/Packages/Release/*.pext
+          path: PackingOutput
           if-no-files-found: error

@@ -22,7 +22,7 @@
     <EmbeddedResource Include="Providers\RecompNiteGameMappings.txt" />
   </ItemGroup>
 
-  <Target Name="PackPlayniteExtension" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+  <Target Name="PackPlayniteExtension" Condition="'$(DesignTimeBuild)' != 'true'">
     <Error Condition="!Exists('$(PlayniteToolboxPath)')"
            Text="Playnite Toolbox was not found at '$(PlayniteToolboxPath)'. Set the PlayniteToolboxPath property to its location." />
     <RemoveDir Directories="$(PlaynitePackageStagingDirectory)" />

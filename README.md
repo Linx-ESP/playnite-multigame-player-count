@@ -44,7 +44,19 @@ To map RecompNite games, edit `source\MultiGamePlayerCounts\Providers\RecompNite
 
 ### Build and install for development
 
-Build `MultiGamePlayerCounts.sln` on Windows with the .NET SDK. Playnite SDK and .NET Framework reference assemblies are restored from NuGet. Each build also creates a Playnite `.pext` package under `source\MultiGamePlayerCounts\bin\Packages\<Configuration>`. Playnite Toolbox must be installed at `%LOCALAPPDATA%\Playnite\Toolbox.exe`; override its location with `/p:PlayniteToolboxPath="C:\path\to\Toolbox.exe"`.
+Build `MultiGamePlayerCounts.sln` on Windows with the .NET SDK. Playnite SDK and .NET Framework reference assemblies are restored from NuGet:
+
+```powershell
+dotnet build MultiGamePlayerCounts.sln --configuration Release
+```
+
+Packaging is separate. To create a Playnite `.pext` package under `source\MultiGamePlayerCounts\bin\Packages\<Configuration>`, run:
+
+```powershell
+dotnet msbuild source\MultiGamePlayerCounts\MultiGamePlayerCounts.csproj -t:PackPlayniteExtension -p:Configuration=Release
+```
+
+Playnite Toolbox must be installed at `%LOCALAPPDATA%\Playnite\Toolbox.exe`; override its location with `/p:PlayniteToolboxPath="C:\path\to\Toolbox.exe"`.
 
 In Playnite, enable **Settings → For developers → Enable advanced mode**, then add `source\MultiGamePlayerCounts\bin\Release\net462` under **External extensions**. Restart Playnite after building.
 
