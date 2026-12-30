@@ -60,6 +60,10 @@ Playnite Toolbox must be installed at `%LOCALAPPDATA%\Playnite\Toolbox.exe`; ove
 
 In Playnite, enable **Settings → For developers → Enable advanced mode**, then add `source\MultiGamePlayerCounts\bin\Release\net462` under **External extensions**. Restart Playnite after building.
 
+### Creating a release
+
+Push a version tag such as `1.2.3` to run the build workflow. It creates a draft GitHub release for that tag and uploads the `.pext` package; review the draft and publish it when ready. Enable immutable releases in the repository's **Settings → General → Releases** before publishing. Once published as immutable, the release assets and tag cannot be changed.
+
 ### Adding another provider
 
 Providers implement `IPlayerCountProvider` and return a `PlayerCountResult`. Keep each result's source and metric semantics explicit; values with different meanings should not be combined into one total.
