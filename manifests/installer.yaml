@@ -6,3 +6,9 @@ Packages:
     PackageUrl: https://github.com/Linx-ESP/playnite-multigame-player-count/releases/download/1.0.1/MultigamePlayerCounts_Playnite_Plugin_1_0_1.pext
     Changelog:
       - Initial release
+  - Version: 1.0.4
+    RequiredApiVersion: 6.20.0
+    ReleaseDate: 2026-12-30
+    PackageUrl: https://github.com/Linx-ESP/playnite-multigame-player-count/releases/download/1.0.4/MultigamePlayerCounts_Playnite_Plugin_1_0_4.pext
+    Changelog:
+      - Just build changes
