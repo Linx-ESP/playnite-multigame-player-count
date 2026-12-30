@@ -32,7 +32,7 @@ jobs:
       - name: Pack with Playnite
         run: |
           mkdir .\PackingOutput
-          & "Playnite\Toolbox.exe" pack .\bin\Release\net462 .\PackingOutput
+          & "Playnite\Toolbox.exe" pack .\source\MultiGamePlayerCounts\bin\Release\net462 .\PackingOutput
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
