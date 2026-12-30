@@ -27,7 +27,7 @@ jobs:
         run: dotnet restore MultiGamePlayerCounts.sln
 
       - name: Build and package
-        run: dotnet build MultiGamePlayerCounts.sln --configuration Release --no-restore "-p:PlayniteToolboxPath=$env:PLAYNITE_TOOLBOX_PATH"
+        run: dotnet build MultiGamePlayerCounts.sln --configuration Release --no-restore "-p:PlayniteToolboxPath=Playnite\Toolbox.exe"
 
       - name: Upload package
         uses: actions/upload-artifact@v4
