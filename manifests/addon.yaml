@@ -3,7 +3,7 @@ Type: Generic
 Name: Multigame player counts
 Author: LinxESP
 ShortDescription: Adds player counts from InfinityMP
-InstallerManifestUrl: https://github.com/Linx-ESP/playnite-multigame-player-count/blob/main/manifests/installer.yaml
+InstallerManifestUrl: https://raw.githubusercontent.com/Linx-ESP/playnite-multigame-player-count/main/manifests/installer.yaml
 SourceUrl: https://github.com/Linx-ESP/playnite-multigame-player-count
 Description: |
   This plugin sources player counts from InfinityMP for multiplayer recomps/ports.   
